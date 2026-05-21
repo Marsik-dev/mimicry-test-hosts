@@ -1,0 +1,59 @@
+services:
+  host-alpha:
+    image: linuxserver/openssh-server:latest
+    container_name: mimicry-test-alpha
+    hostname: alpha
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Moscow
+      USER_NAME: alice
+      PASSWORD_ACCESS: "false"
+      SUDO_ACCESS: "true"
+      LOG_STDOUT: "true"
+    ports:
+      - "2222:2222"
+    volumes:
+      - alpha-config:/config
+    restart: unless-stopped
+
+  host-bravo:
+    image: linuxserver/openssh-server:latest
+    container_name: mimicry-test-bravo
+    hostname: bravo
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Moscow
+      USER_NAME: bob
+      PASSWORD_ACCESS: "false"
+      SUDO_ACCESS: "true"
+      LOG_STDOUT: "true"
+    ports:
+      - "2223:2222"
+    volumes:
+      - bravo-config:/config
+    restart: unless-stopped
+
+  host-charlie:
+    image: linuxserver/openssh-server:latest
+    container_name: mimicry-test-charlie
+    hostname: charlie
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Moscow
+      USER_NAME: charlie
+      PASSWORD_ACCESS: "false"
+      SUDO_ACCESS: "true"
+      LOG_STDOUT: "true"
+    ports:
+      - "2224:2222"
+    volumes:
+      - charlie-config:/config
+    restart: unless-stopped
+
+volumes:
+  alpha-config:
+  bravo-config:
+  charlie-config:
